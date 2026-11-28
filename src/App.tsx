@@ -1,7 +1,8 @@
 import { Bird, PenLine, SlidersHorizontal } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { refreshDevice } from './lib/ai/device';
-import { getServices } from './lib/ai/firebase';
+import { refreshDevice, useDeviceStatus } from './lib/ai/device';
+import { warmUpDevice } from './lib/ai/engine';
+import { firebaseConfigured, getServices } from './lib/ai/firebase';
 import { addButterfly, useAppState, type ButterflyRecord } from './lib/store';
 import { ButterflySheet } from './components/ButterflySheet';
 import { Flow } from './components/Flow';
@@ -27,6 +28,12 @@ export function App() {
     getServices();
     void refreshDevice();
   }, []);
+
+  // Load Gemini Nano into memory as soon as it's ready, so the first thought is fast.
+  const device = useDeviceStatus().state;
+  useEffect(() => {
+    if (device === 'available' && firebaseConfigured) void warmUpDevice();
+  }, [device]);
 
   const finishHatch = useCallback(() => {
     setArrived(hatching?.id ?? null);

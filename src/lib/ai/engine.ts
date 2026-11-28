@@ -71,13 +71,58 @@ function model(task: Task, mode: InferenceMode): GenerativeModel | null {
   return m;
 }
 
-/** On-device sessions can take a while to start the first time; the cloud should answer fast. */
+/**
+ * The first on-device call after Chrome starts loads Gemini Nano into memory,
+ * which can take over a minute on some machines. Later calls take a few seconds.
+ */
 const TIMEOUT_MS: Record<InferenceMode, number> = {
-  [InferenceMode.ONLY_ON_DEVICE]: 45_000,
-  [InferenceMode.PREFER_ON_DEVICE]: 30_000,
+  [InferenceMode.ONLY_ON_DEVICE]: 90_000,
+  [InferenceMode.PREFER_ON_DEVICE]: 60_000,
   [InferenceMode.PREFER_IN_CLOUD]: 30_000,
   [InferenceMode.ONLY_IN_CLOUD]: 20_000,
 };
+
+/**
+ * Gemini Nano runs one request at a time. Overlapping requests (for example,
+ * several live notices while someone types) can leave a prompt waiting on a
+ * session that was already replaced, so on-device work goes through one queue.
+ */
+let deviceQueue: Promise<unknown> = Promise.resolve();
+function onDeviceExclusive<T>(fn: () => Promise<T>): Promise<T> {
+  const next = deviceQueue.then(fn, fn);
+  deviceQueue = next.catch(() => undefined);
+  return next;
+}
+
+/** Thrown when a queued request is no longer wanted (the text changed while it waited). */
+class StaleRequest extends Error {}
+
+/**
+ * Loads Gemini Nano into memory as soon as it's ready, so the first real
+ * request doesn't pay the start-up cost. The session is kept so Chrome keeps
+ * the model loaded.
+ */
+let warmSession: unknown = null;
+let warming: Promise<void> | null = null;
+export function warmUpDevice(): Promise<void> {
+  if (warmSession || warming) return warming ?? Promise.resolve();
+  const lm = (globalThis as unknown as {
+    LanguageModel?: { create(o: unknown): Promise<{ prompt(t: string): Promise<string> }> };
+  }).LanguageModel;
+  if (!lm) return Promise.resolve();
+  warming = onDeviceExclusive(async () => {
+    try {
+      const session = await lm.create(ON_DEVICE_CREATE_OPTIONS);
+      await withTimeout(session.prompt('Reply with the word ready.'), TIMEOUT_MS[InferenceMode.ONLY_ON_DEVICE]);
+      warmSession = session;
+    } catch (err) {
+      console.warn('[Metamorphosis] could not warm up Gemini Nano', err);
+    } finally {
+      warming = null;
+    }
+  });
+  return warming;
+}
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -113,6 +158,8 @@ interface PrivateOptions {
   /** While typing: never leave the device and never ask. */
   live?: boolean;
   consent?: CloudConsent;
+  /** True once the result is no longer needed (for example, the person kept typing). */
+  isStale?: () => boolean;
 }
 
 /**
@@ -138,10 +185,15 @@ async function privateTask<T>(
     // fall back to cloud). Otherwise the thought is pinned to the device.
     const mode = privacy === 'hybrid' ? InferenceMode.PREFER_ON_DEVICE : InferenceMode.ONLY_ON_DEVICE;
     try {
-      const { json, source } = await run(task, mode, prompt);
+      const { json, source } = await onDeviceExclusive(() => {
+        if (opts.isStale?.()) throw new StaleRequest();
+        return run(task, mode, prompt);
+      });
       return { data: parse(json), source };
     } catch (err) {
-      console.warn(`[Metamorphosis] on-device ${task} failed, using local rules`, err);
+      if (!(err instanceof StaleRequest)) {
+        console.warn(`[Metamorphosis] on-device ${task} failed, using local rules`, err);
+      }
       return local();
     }
   }

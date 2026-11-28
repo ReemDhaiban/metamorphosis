@@ -127,7 +127,10 @@ export function Flow({ onClose, onDone, onCrisis }: Props) {
     if (getDeviceState() !== 'available') return; // while typing, never leave the device
     const text = thought;
     const t = window.setTimeout(async () => {
-      const r = await noticeTraps(text, situation || undefined, { live: true });
+      const r = await noticeTraps(text, situation || undefined, {
+        live: true,
+        isStale: () => latest.current !== text,
+      });
       if (latest.current === text && r.source !== 'local_rules') setModelNotice({ ...r, forText: text });
     }, remoteNumber('live_notice_delay_ms'));
     return () => window.clearTimeout(t);
