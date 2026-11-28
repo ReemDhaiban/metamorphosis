@@ -1,5 +1,7 @@
 # Metamorphosis
 
+**Try it live: https://metamorphosis-1c009.web.app** (Chrome on desktop. For on-device AI, turn on Gemini Nano as described in [Turn on Gemini Nano in Chrome](#3-turn-on-gemini-nano-in-chrome).)
+
 **Turn heavy thoughts into butterflies.** Metamorphosis is a private CBT (cognitive behavioural therapy) companion for the web. You write a heavy thought, test it with a few questions, and rewrite it into a balanced one. Each thought you work through becomes a butterfly in your garden.
 
 Your words are read by **Gemini Nano on your own device**, through the **Firebase AI Logic hybrid inference SDK**. When the device can't run a model, you choose whether a thought may go to Gemini in the cloud.
