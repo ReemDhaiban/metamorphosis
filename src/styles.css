@@ -1421,11 +1421,15 @@ dialog::backdrop {
 .hatch-stage {
   position: relative;
   display: grid;
-  place-items: center;
+  grid-template-rows: auto auto;
+  justify-items: center;
+  align-content: start;
+  row-gap: 1.5vh;
   width: min(880px, 92vw);
-  min-height: 62vh;
+  height: 62vh;
 }
 
+/* The two texts share the first row; the butterfly has its own row below, so it never covers the words. */
 .hatch-text,
 .hatch-balanced {
   grid-area: 1 / 1;
@@ -1468,12 +1472,12 @@ dialog::backdrop {
 .hatch-balanced {
   font-weight: 380;
   font-stretch: 112%;
+  font-size: clamp(1.4rem, 0.9rem + 2vw, 2.3rem);
 }
 
 .hatch-wings {
-  grid-area: 1 / 1;
-  align-self: end;
-  margin-bottom: 2vh;
+  grid-area: 2 / 1;
+  align-self: start;
   filter: drop-shadow(0 18px 14px rgba(110, 80, 90, 0.2));
 }
 

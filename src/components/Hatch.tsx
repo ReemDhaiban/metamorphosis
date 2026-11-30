@@ -21,7 +21,7 @@ export function Hatch({ b, onFinish }: { b: ButterflyRecord; onFinish: () => voi
       window.setTimeout(() => setPhase(1), 250),
       window.setTimeout(() => setPhase(2), 1700),
       window.setTimeout(() => setPhase(3), 3300),
-      window.setTimeout(onFinish, 4300),
+      window.setTimeout(onFinish, 4600),
     ];
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, [reduce, onFinish]);
@@ -58,7 +58,10 @@ export function Hatch({ b, onFinish }: { b: ButterflyRecord; onFinish: () => voi
           transition={
             phase === 2
               ? { type: 'spring', stiffness: 90, damping: 9 }
-              : { duration: phase === 3 ? 1 : 0.9, ease: [0.16, 1, 0.3, 1] }
+              : phase === 3
+                ? // Wait for the words to fade before flying up past them.
+                  { duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }
+                : { duration: 0.9, ease: [0.16, 1, 0.3, 1] }
           }
         >
           <Butterfly dna={b.dna} width={width} flapping={phase >= 2} beat={0.36} />
