@@ -21,7 +21,7 @@ Every butterfly is unique to its thought: **colours** come from the feelings, th
 | | |
 |---|---|
 | ![Noticing traps while typing](docs/caterpillar.png) | ![The hatch](docs/hatch.png) |
-| ![Weekly migration](docs/migration.png) | ![Asking before using the cloud](docs/consent.png) |
+| ![Weekly migration](docs/migration.png) | ![One butterfly and the thought it came from](docs/butterfly.png) |
 
 **Weekly migration.** Once a week your butterflies migrate: only anonymous counts (how many thoughts, which traps, average belief before and after) go to the cloud, and a short letter about your patterns comes back. The app shows the exact data before anything is sent.
 
@@ -99,8 +99,8 @@ src/
   components/
     Flow.tsx              caterpillar, cocoon and butterfly stages
     ThoughtEditor.tsx     live underlines and the landing guide butterfly
-    Butterfly.tsx         wing renderer (shape, colours, pattern, size)
-    Garden.tsx            flying butterflies and the meadow
+    Butterfly.tsx         cel-shaded wing renderer (colours, pattern, size)
+    Garden.tsx            the painted garden and how your butterflies fly in it
     Hatch.tsx             the transformation moment
     Migration.tsx         weekly migration and letter
     ConsentDialog.tsx     asks before a thought goes to the cloud
@@ -111,6 +111,7 @@ src/
     traps.ts, emotions.ts CBT content and wing mapping
     store.ts              local-only storage
     summary.ts            the anonymous weekly payload
+    swarm.ts              the wild butterflies that fly around an empty garden
 ```
 
 ## Privacy

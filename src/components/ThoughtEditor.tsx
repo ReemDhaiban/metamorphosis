@@ -28,8 +28,8 @@ function rangesFor(text: string, traps: NoticedTrap[]): Range[] {
 }
 
 const GUIDE: WingDNA = {
-  primary: '#F08AA3',
-  secondary: '#FFD47E',
+  primary: '#4FC3F7',
+  secondary: '#C8A6F7',
   pattern: 'dots',
   shape: 0,
   size: 1,

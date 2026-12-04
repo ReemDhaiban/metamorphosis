@@ -1,27 +1,32 @@
-/* Metamorphosis: a soft daytime garden. Blush sky, fresh meadow, white cards that feel like an app. */
+/* Metamorphosis: a sunny anime garden. The painted garden is the background, cloud-white glass cards sit on it. */
 
 :root {
-  --sky: #fce4e8;
-  --sky-2: #fdeee7;
-  --haze: #f2f6e4;
-  --meadow: #bedeae;
-  --paper: #ffffff;
-  --paper-2: #fff7f8;
-  --mint: #eef6e8;
+  /* The garden palette: every colour is taken from public/garden.jpg. */
+  --sky: #9bbbf4;
+  --sky-deep: #3f66bd;
+  --paper: #fbf6f2; /* cloud */
+  --paper-2: #f3e6e6; /* cloud blush */
+  --glass: rgba(251, 246, 242, 0.88);
+  --mint: #e3ecd6;
 
-  --ink: #24443a;
-  --ink-2: #557069;
-  --ink-3: #5f776f;
-  --line: #ecdfe2;
-  --line-strong: #dccbd0;
+  --ink: #2e2a4d;
+  --ink-2: #5e5a7a;
+  --ink-3: #5e5a7a;
+  --line: #e6d9cc; /* stone */
+  --line-strong: #9c8a7e; /* stone deep: control borders */
 
-  --rose: #c2405f;
-  --rose-deep: #a93452;
-  --rose-soft: #fde9ee;
-  --rose-line: #f2b8c6;
-  --butter: #ffe07a;
-  --leaf: #5f9d5b;
-  --danger: #b53a3a;
+  --rose: #b8475f; /* primary actions */
+  --rose-deep: #9e3a50;
+  --rose-soft: #f8dce3;
+  --rose-line: #f0a1b3; /* rose petals */
+  --butter: #f0a1b3; /* highlight under trap words */
+  --hydrangea: #b3a2e6;
+  --hydrangea-deep: #6a55b8;
+  --leaf: #4f6e35;
+  --danger: #b23a3a;
+  --wing-ink: #1a1030;
+
+  --garden-image: image-set(url('/garden.webp') type('image/webp'), url('/garden.jpg') type('image/jpeg'));
 
   --font-display: 'Fredoka Variable', 'Nunito Variable', system-ui, sans-serif;
   --font-body: 'Nunito Variable', system-ui, sans-serif;
@@ -36,8 +41,8 @@
   --r-s: 14px;
   --r-m: 20px;
   --r-l: 32px;
-  --shadow-card: 0 1px 2px rgba(120, 70, 85, 0.06), 0 24px 60px -24px rgba(120, 70, 85, 0.28);
-  --shadow-float: 0 10px 30px -12px rgba(120, 70, 85, 0.35);
+  --shadow-card: 0 1px 2px rgba(46, 42, 77, 0.06), 0 24px 60px -24px rgba(63, 102, 189, 0.32);
+  --shadow-float: 0 10px 30px -12px rgba(63, 102, 189, 0.4);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   color-scheme: light;
@@ -65,7 +70,7 @@ body {
 }
 
 ::selection {
-  background: #ffd7e0;
+  background: var(--rose-soft);
   color: var(--ink);
 }
 
@@ -80,7 +85,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid #f09ab0;
+  outline: 3px solid var(--sky-deep);
   outline-offset: 3px;
   border-radius: 10px;
 }
@@ -192,7 +197,7 @@ button {
 .btn-primary {
   background: var(--rose);
   color: #fff;
-  box-shadow: 0 8px 20px -8px rgba(194, 64, 95, 0.65);
+  box-shadow: var(--shadow-float);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -266,7 +271,7 @@ button {
   background: var(--paper);
   color: var(--ink);
   cursor: pointer;
-  box-shadow: 0 2px 10px -4px rgba(120, 70, 85, 0.35);
+  box-shadow: var(--shadow-float);
   transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
@@ -292,15 +297,22 @@ button {
 }
 
 .butterfly.is-flapping .wing {
-  animation: flap var(--beat, 0.45s) ease-in-out infinite alternate;
+  animation: flap var(--beat, 0.5s) infinite;
+  animation-delay: var(--delay, 0s);
 }
 
+/* Seen from above, folded wings look narrow: a quick downstroke opens them, a slower upstroke folds them. */
 @keyframes flap {
-  from {
-    transform: scaleX(1);
+  0% {
+    transform: scaleX(0.12);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
   }
-  to {
-    transform: scaleX(0.3);
+  36% {
+    transform: scaleX(1);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  100% {
+    transform: scaleX(0.12);
   }
 }
 
@@ -315,58 +327,13 @@ button {
 .garden {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #fbdde4 0%, #fde9e6 34%, #fdf3e8 56%, #eef5e2 76%, #dcedd0 100%);
-}
-
-.sun {
-  position: absolute;
-  top: -18vmin;
-  right: 8vw;
-  width: 46vmin;
-  height: 46vmin;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 246, 214, 0.95) 0%, rgba(255, 228, 196, 0.55) 38%, rgba(255, 228, 196, 0) 70%);
-}
-
-.clouds svg {
-  position: absolute;
-  height: auto;
-}
-
-.meadow-wrap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 38vh;
-  min-height: 230px;
-}
-
-.meadow {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.flowers {
-  position: absolute;
-  inset: 0;
-}
-
-.flowers svg {
-  position: absolute;
-  bottom: 14%;
-  height: 58%;
-  width: auto;
-  aspect-ratio: 32 / 100;
-  transform: translateX(-50%);
-  overflow: visible;
+  background: var(--sky) var(--garden-image) center bottom / cover no-repeat;
 }
 
 .flight {
   position: absolute;
   inset: 0;
+  z-index: 1;
 }
 
 .garden-butterfly {
@@ -378,7 +345,8 @@ button {
   background: none;
   cursor: pointer;
   border-radius: 50%;
-  filter: drop-shadow(0 14px 10px rgba(110, 80, 90, 0.18));
+  will-change: transform;
+  filter: drop-shadow(0 12px 10px rgba(46, 42, 77, 0.22));
 }
 
 .garden-butterfly:hover .butterfly {
@@ -391,13 +359,13 @@ button {
 
 @keyframes arrive {
   0% {
-    filter: drop-shadow(0 0 0 rgba(255, 210, 120, 0));
+    filter: drop-shadow(0 0 0 rgba(255, 214, 245, 0));
   }
   20% {
-    filter: drop-shadow(0 0 22px rgba(255, 200, 90, 0.95));
+    filter: drop-shadow(0 0 22px rgba(255, 214, 245, 0.95));
   }
   100% {
-    filter: drop-shadow(0 14px 10px rgba(110, 80, 90, 0.18));
+    filter: drop-shadow(0 12px 10px rgba(46, 42, 77, 0.22));
   }
 }
 
@@ -412,6 +380,12 @@ button {
   justify-content: space-between;
   gap: 1rem;
   padding: max(1.1rem, env(safe-area-inset-top)) clamp(1rem, 3vw, 2.25rem) 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
 }
 
 .wordmark {
@@ -435,12 +409,14 @@ button {
   padding: 0.3rem 0.85rem;
   border-radius: 999px;
   border: 0;
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: var(--ink-2);
   font-size: var(--step--1);
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 2px 10px -4px rgba(120, 70, 85, 0.3);
+  box-shadow: var(--shadow-float);
 }
 
 .pill-ready {
@@ -482,6 +458,12 @@ button {
   display: grid;
   gap: 0.6rem;
   margin-bottom: 14vh;
+  padding: 1.4rem 1.8rem;
+  border-radius: var(--r-l);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
 }
 
 .empty-title {
@@ -500,7 +482,9 @@ button {
 .count {
   padding: 0.3rem 0.9rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   font-size: var(--step--1);
   font-weight: 600;
   color: var(--ink);
@@ -512,7 +496,9 @@ button {
   gap: 0.35rem;
   padding: 0.45rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-card);
 }
 
@@ -548,8 +534,26 @@ button {
   inset: 0;
   z-index: 20;
   overflow-y: auto;
-  background: linear-gradient(180deg, #fbdde4 0%, #fdeee8 40%, #f2f6e6 100%);
+  background: var(--sky);
   animation: fade-in 0.35s var(--ease) both;
+}
+
+.flow::before,
+.safety::before,
+.onboarding::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--sky) var(--garden-image) center bottom / cover no-repeat;
+}
+
+.flow::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(46, 42, 77, 0.12);
 }
 
 @keyframes fade-in {
@@ -569,7 +573,7 @@ button {
   max-width: 760px;
   margin: 0 auto;
   padding: 1rem clamp(1rem, 3vw, 1.5rem) 1.4rem;
-  background: linear-gradient(180deg, #fbdde4 62%, rgba(251, 221, 228, 0));
+  background: transparent;
 }
 
 .stage-track {
@@ -581,8 +585,10 @@ button {
   list-style: none;
   justify-self: center;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 2px 10px -4px rgba(120, 70, 85, 0.3);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-float);
 }
 
 .stage-track li {
@@ -591,7 +597,7 @@ button {
   gap: 0.4rem;
   padding: 0.35rem 0.8rem;
   border-radius: 999px;
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: var(--step--1);
   font-weight: 700;
 }
@@ -681,7 +687,7 @@ button {
   margin: 0 calc(-1 * clamp(1.25rem, 4vw, 2.5rem));
   padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem) max(1.4rem, env(safe-area-inset-bottom));
   border-radius: 0 0 var(--r-l) var(--r-l);
-  background: linear-gradient(rgba(255, 255, 255, 0), var(--paper) 28%);
+  background: linear-gradient(rgba(251, 246, 242, 0), var(--paper) 28%);
 }
 
 /* The thought itself: heavy, narrow letters on a soft page. */
@@ -696,8 +702,8 @@ button {
 }
 
 .thought-editor:focus-within {
-  border-color: var(--rose-line);
-  background: #fff;
+  border-color: var(--line-strong);
+  background: var(--paper);
 }
 
 .thought-mirror,
@@ -752,7 +758,7 @@ button {
   left: 0;
   pointer-events: none;
   z-index: 1;
-  filter: drop-shadow(0 6px 6px rgba(110, 80, 90, 0.2));
+  filter: drop-shadow(0 6px 6px rgba(46, 42, 77, 0.22));
 }
 
 .field {
@@ -772,7 +778,7 @@ button {
   font-size: var(--step-0);
   color: var(--ink);
   background: var(--paper-2);
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--r-s);
   padding: 0.8rem 1rem;
   transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
@@ -788,9 +794,10 @@ button {
 .field input:focus,
 .questions textarea:focus,
 .balanced-input:focus {
-  border-color: var(--rose-line);
-  background: #fff;
-  outline: none;
+  border-color: var(--line-strong);
+  background: var(--paper);
+  outline: 3px solid var(--sky-deep);
+  outline-offset: 2px;
 }
 
 .traps,
@@ -880,7 +887,7 @@ button {
   min-height: 38px;
   padding: 0.3rem 0.85rem 0.3rem 0.65rem;
   border-radius: 999px;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--line-strong);
   background: var(--paper);
   color: var(--ink-2);
   font-size: var(--step--1);
@@ -898,7 +905,7 @@ button {
   height: 11px;
   border-radius: 50%;
   background: var(--chip);
-  opacity: 0.55;
+  border: 1.5px solid var(--wing-ink);
 }
 
 .chip:hover {
@@ -907,12 +914,8 @@ button {
 
 .chip.is-on {
   color: var(--ink);
-  border-color: var(--chip);
-  background: color-mix(in srgb, var(--chip) 18%, #fff);
-}
-
-.chip.is-on::before {
-  opacity: 1;
+  border-color: var(--ink);
+  background: var(--rose-line);
 }
 
 .belief {
@@ -953,13 +956,13 @@ input[type='range'] {
 input[type='range']::-webkit-slider-runnable-track {
   height: 10px;
   border-radius: 999px;
-  background: linear-gradient(to right, #f5a3b6, var(--rose) var(--fill), #f3e7ea var(--fill));
+  background: linear-gradient(to right, var(--rose-line), var(--rose) var(--fill), var(--paper-2) var(--fill));
 }
 
 input[type='range']::-moz-range-track {
   height: 10px;
   border-radius: 999px;
-  background: linear-gradient(to right, #f5a3b6, var(--rose) var(--fill), #f3e7ea var(--fill));
+  background: linear-gradient(to right, var(--rose-line), var(--rose) var(--fill), var(--paper-2) var(--fill));
 }
 
 input[type='range']::-webkit-slider-thumb {
@@ -968,16 +971,16 @@ input[type='range']::-webkit-slider-thumb {
   height: 28px;
   margin-top: -9px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--paper);
   border: 3px solid var(--rose);
-  box-shadow: 0 3px 10px rgba(120, 70, 85, 0.3);
+  box-shadow: var(--shadow-float);
 }
 
 input[type='range']::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--paper);
   border: 3px solid var(--rose);
 }
 
@@ -995,13 +998,13 @@ input[type='range']::-moz-range-thumb {
 }
 
 .source-on_device {
-  background: #e4f2df;
-  color: #2f5f3a;
+  background: var(--mint);
+  color: var(--leaf);
 }
 
 .source-in_cloud {
-  background: #e6f0fa;
-  color: #2c4f73;
+  background: #e3ebfb;
+  color: var(--sky-deep);
 }
 
 .error {
@@ -1015,8 +1018,8 @@ input[type='range']::-moz-range-thumb {
   gap: 1rem;
   padding: 1.2rem;
   border-radius: var(--r-m);
-  border: 1.5px solid #f0b6b6;
-  background: #fff4f4;
+  border: 1.5px solid #e3a3a3;
+  background: #fbeeee;
 }
 
 /* Cocoon */
@@ -1120,7 +1123,7 @@ input[type='range']::-moz-range-thumb {
   align-items: start;
   padding: 1rem 1.1rem;
   border-radius: var(--r-m);
-  background: #fff8e6;
+  background: #efeafb;
 }
 
 .past-title {
@@ -1145,7 +1148,7 @@ input[type='range']::-moz-range-thumb {
   min-height: 210px;
   margin: -0.5rem -0.5rem 0;
   border-radius: var(--r-m);
-  background: radial-gradient(closest-side, #fde4ea, rgba(253, 228, 234, 0));
+  background: radial-gradient(circle closest-side, #dde8fb 92%, rgba(221, 232, 251, 0) 94%);
 }
 
 .preview .butterfly {
@@ -1174,7 +1177,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgba(70, 40, 50, 0.28);
+  background: rgba(46, 42, 77, 0.25);
   backdrop-filter: blur(3px);
 }
 
@@ -1250,7 +1253,7 @@ dialog::backdrop {
   min-height: 190px;
   margin-top: 0.75rem;
   border-radius: var(--r-m);
-  background: radial-gradient(closest-side, #fde4ea, rgba(253, 228, 234, 0));
+  background: radial-gradient(circle closest-side, #dde8fb 92%, rgba(221, 232, 251, 0) 94%);
 }
 
 .balanced-text {
@@ -1318,7 +1321,7 @@ dialog::backdrop {
 .payload {
   padding: 1.1rem 1.2rem;
   border-radius: var(--r-m);
-  border: 2px dashed var(--rose-line);
+  border: 2px dashed var(--hydrangea);
   background: var(--paper-2);
 }
 
@@ -1333,7 +1336,7 @@ dialog::backdrop {
   margin: 0;
   padding: 0.9rem;
   border-radius: var(--r-s);
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
   color: var(--ink-2);
   font-size: 0.8rem;
@@ -1345,7 +1348,7 @@ dialog::backdrop {
   gap: 0.75rem;
   padding: 1.4rem;
   border-radius: var(--r-m);
-  background: #fff8e6;
+  background: #efeafb;
 }
 
 .letter h3 {
@@ -1357,7 +1360,7 @@ dialog::backdrop {
 
 .try {
   padding-top: 0.75rem;
-  border-top: 1px dashed #ecd9a8;
+  border-top: 1px dashed var(--hydrangea);
 }
 
 /* ---------- Safety ---------- */
@@ -1369,7 +1372,7 @@ dialog::backdrop {
   display: grid;
   place-items: center;
   padding: 1.25rem;
-  background: linear-gradient(180deg, #fbdde4, #f2f6e6);
+  background: var(--sky);
   overflow-y: auto;
 }
 
@@ -1413,7 +1416,7 @@ dialog::backdrop {
   z-index: 30;
   display: grid;
   place-items: center;
-  background: rgba(253, 236, 240, 0.9);
+  background: rgba(251, 246, 242, 0.86);
   backdrop-filter: blur(6px);
   animation: fade-in 0.3s var(--ease) both;
 }
@@ -1460,7 +1463,7 @@ dialog::backdrop {
   font-weight: 300;
   font-stretch: 125%;
   letter-spacing: 0.02em;
-  color: var(--rose);
+  color: var(--hydrangea-deep);
 }
 
 .hatch-text.is-gone {
@@ -1478,7 +1481,7 @@ dialog::backdrop {
 .hatch-wings {
   grid-area: 2 / 1;
   align-self: start;
-  filter: drop-shadow(0 18px 14px rgba(110, 80, 90, 0.2));
+  filter: drop-shadow(0 18px 14px rgba(46, 42, 77, 0.22));
 }
 
 /* ---------- Onboarding ---------- */
@@ -1490,28 +1493,33 @@ dialog::backdrop {
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background:
-    radial-gradient(60vmin 60vmin at 85% 0%, rgba(255, 246, 214, 0.95), transparent 70%),
-    linear-gradient(180deg, #fbdde4 0%, #fdeee8 45%, #eef5e2 100%);
+  background: var(--sky);
   overflow-y: auto;
 }
 
 .onboarding-inner {
-  width: min(1100px, 100%);
+  width: min(880px, 100%);
+  box-sizing: border-box;
   display: grid;
   justify-items: center;
   gap: 1.1rem;
   text-align: center;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: var(--r-l);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
 }
 
 .onboarding-butterfly {
   margin-bottom: -0.5rem;
-  filter: drop-shadow(0 18px 14px rgba(110, 80, 90, 0.2));
+  filter: drop-shadow(0 18px 14px rgba(46, 42, 77, 0.22));
 }
 
 .wordmark-hero {
   font-family: var(--font-display);
-  font-size: var(--step-4);
+  font-size: clamp(2.2rem, 0.9rem + 4.4vw, 4.2rem);
   font-weight: 700;
   font-stretch: 75%;
   line-height: 1;

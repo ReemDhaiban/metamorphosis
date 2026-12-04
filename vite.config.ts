@@ -8,14 +8,14 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['icon.svg', 'apple-touch-icon.png', 'garden.webp', 'garden.jpg'],
       manifest: {
         name: 'Metamorphosis',
         short_name: 'Metamorphosis',
         description:
           'Turn heavy thoughts into butterflies. A private CBT companion that thinks on your device.',
-        theme_color: '#FBDDE4',
-        background_color: '#FDEEE8',
+        theme_color: '#9BBBF4',
+        background_color: '#FBF6F2',
         display: 'standalone',
         start_url: '/',
         icons: [
@@ -25,7 +25,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,webp,woff2}'],
         navigateFallback: 'index.html',
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },

@@ -17,17 +17,17 @@ export const EMOTION_IDS = [
 export type EmotionId = (typeof EMOTION_IDS)[number];
 
 export const EMOTIONS: Record<EmotionId, { label: string; color: string }> = {
-  anxious: { label: 'Anxious', color: '#58C2C7' },
-  sad: { label: 'Sad', color: '#4E7FD8' },
-  angry: { label: 'Angry', color: '#E25B3C' },
-  ashamed: { label: 'Ashamed', color: '#E27A97' },
-  guilty: { label: 'Guilty', color: '#D9A23A' },
-  afraid: { label: 'Afraid', color: '#86AEC0' },
-  lonely: { label: 'Lonely', color: '#3A63B8' },
-  overwhelmed: { label: 'Overwhelmed', color: '#E88A49' },
-  frustrated: { label: 'Frustrated', color: '#D46B59' },
-  hopeless: { label: 'Hopeless', color: '#728FA0' },
-  jealous: { label: 'Jealous', color: '#6DB26A' },
+  anxious: { label: 'Anxious', color: '#4FBFC4' },
+  sad: { label: 'Sad', color: '#5B8DEF' },
+  angry: { label: 'Angry', color: '#F07258' },
+  ashamed: { label: 'Ashamed', color: '#F29BB5' },
+  guilty: { label: 'Guilty', color: '#F2C14E' },
+  afraid: { label: 'Afraid', color: '#8DB7DD' },
+  lonely: { label: 'Lonely', color: '#8177DC' },
+  overwhelmed: { label: 'Overwhelmed', color: '#F59A50' },
+  frustrated: { label: 'Frustrated', color: '#D98A63' },
+  hopeless: { label: 'Hopeless', color: '#A3A3BE' },
+  jealous: { label: 'Jealous', color: '#7CBF69' },
 };
 
 export function isEmotionId(value: unknown): value is EmotionId {

@@ -5,7 +5,7 @@ import { markOnboarded } from '../lib/store';
 import type { WingDNA } from '../lib/wings';
 import { Butterfly } from './Butterfly';
 
-const HERO: WingDNA = { primary: '#F08AA3', secondary: '#FFD47E', pattern: 'eyespots', shape: 2, size: 1, seed: 21 };
+const HERO: WingDNA = { primary: '#4FC3F7', secondary: '#C8A6F7', pattern: 'dots', shape: 0, size: 1, seed: 21 };
 
 export function Onboarding() {
   const { state } = useDeviceStatus();

@@ -515,8 +515,8 @@ export function Flow({ onClose, onDone, onCrisis }: Props) {
 function CocoonVisual({ wraps }: { wraps: number }) {
   return (
     <svg className="cocoon" viewBox="0 0 120 170" role="img" aria-label={`Cocoon, ${wraps} of 3 answers spun`}>
-      <path d="M60 0 V22" stroke="#8FB58A" strokeWidth={1.5} />
-      <path d="M60 22 C92 26 98 86 84 128 C76 152 44 152 36 128 C22 86 28 26 60 22 Z" fill="#EAF3E1" stroke="#8FB58A" strokeWidth={1.5} />
+      <path d="M60 0 V22" stroke="#9C8A7E" strokeWidth={1.5} />
+      <path d="M60 22 C92 26 98 86 84 128 C76 152 44 152 36 128 C22 86 28 26 60 22 Z" fill="#E3ECD6" stroke="#4F6E35" strokeWidth={2} />
       {[0, 1, 2].map((i) => (
         <path
           key={i}
@@ -526,7 +526,7 @@ function CocoonVisual({ wraps }: { wraps: number }) {
             'M36 114 C52 124 70 124 85 112',
           ][i]}
           fill="none"
-          stroke="#E46F8A"
+          stroke="#B3A2E6"
           strokeWidth={3}
           strokeLinecap="round"
           className={`silk${i < wraps ? ' is-spun' : ''}`}

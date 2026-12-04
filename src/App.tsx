@@ -4,6 +4,8 @@ import { refreshDevice, useDeviceStatus } from './lib/ai/device';
 import { warmUpDevice } from './lib/ai/engine';
 import { firebaseConfigured, getServices } from './lib/ai/firebase';
 import { addButterfly, useAppState, type ButterflyRecord } from './lib/store';
+import type { WingDNA } from './lib/wings';
+import { Butterfly } from './components/Butterfly';
 import { ButterflySheet } from './components/ButterflySheet';
 import { Flow } from './components/Flow';
 import { Garden } from './components/Garden';
@@ -15,6 +17,9 @@ import { Settings } from './components/Settings';
 import { ModelStatus } from './components/Status';
 
 type View = 'garden' | 'flow' | 'safety';
+
+/** The brand butterfly from the garden identity. */
+const BRAND: WingDNA = { primary: '#4FC3F7', secondary: '#4FC3F7', pattern: 'veins', shape: 0, size: 1, seed: 8 };
 
 export function App() {
   const { butterflies, onboarded } = useAppState();
@@ -48,7 +53,10 @@ export function App() {
       <Garden butterflies={butterflies} newId={arrived} onOpen={setOpened} />
 
       <header className="topbar">
-        <span className="wordmark">Metamorphosis</span>
+        <span className="brand">
+          <Butterfly dna={BRAND} width={40} beat={0.55} />
+          <span className="wordmark">Metamorphosis</span>
+        </span>
         <ModelStatus />
       </header>
 

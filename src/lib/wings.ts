@@ -43,7 +43,7 @@ export function sizeFromDrop(before: number, after: number): number {
   return Math.round((0.7 + (drop / 100) * 0.65) * 100) / 100;
 }
 
-const FALLBACK_SECONDARY = '#F4E3A1';
+const FALLBACK_SECONDARY = '#F0A1B3';
 
 export function makeDNA(input: {
   thought: string;
@@ -55,7 +55,7 @@ export function makeDNA(input: {
   const seed = hashString(input.thought + input.trap);
   const [first, second] = input.emotions;
   return {
-    primary: first ? EMOTIONS[first].color : '#7FA392',
+    primary: first ? EMOTIONS[first].color : '#4FC3F7',
     secondary: second ? EMOTIONS[second].color : FALLBACK_SECONDARY,
     pattern: TRAPS[input.trap].pattern,
     shape: (seed % 3) as 0 | 1 | 2,

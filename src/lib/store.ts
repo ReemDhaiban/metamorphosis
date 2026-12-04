@@ -4,7 +4,7 @@
  */
 import { useSyncExternalStore } from 'react';
 import type { Source } from './ai/types';
-import type { EmotionId } from './emotions';
+import { EMOTIONS, type EmotionId } from './emotions';
 import type { TrapId } from './traps';
 import type { WingDNA } from './wings';
 
@@ -46,6 +46,20 @@ export interface AppState {
 
 const KEY = 'metamorphosis.v1';
 
+/** Butterflies saved before the garden palette get today's colours for their feelings. */
+function recolour(b: ButterflyRecord): ButterflyRecord {
+  const [first, second] = b.emotions ?? [];
+  if (!b.dna) return b;
+  return {
+    ...b,
+    dna: {
+      ...b.dna,
+      primary: first && EMOTIONS[first] ? EMOTIONS[first].color : b.dna.primary,
+      secondary: second && EMOTIONS[second] ? EMOTIONS[second].color : b.dna.secondary,
+    },
+  };
+}
+
 const EMPTY: AppState = { butterflies: [], privacyMode: 'ask', onboarded: false, letters: [] };
 
 function load(): AppState {
@@ -53,7 +67,8 @@ function load(): AppState {
     const raw = localStorage.getItem(KEY);
     if (!raw) return EMPTY;
     const parsed = JSON.parse(raw) as Partial<AppState>;
-    return { ...EMPTY, ...parsed };
+    const butterflies = (parsed.butterflies ?? []).map(recolour);
+    return { ...EMPTY, ...parsed, butterflies };
   } catch {
     return EMPTY;
   }
