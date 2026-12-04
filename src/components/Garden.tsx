@@ -1,11 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ButterflyRecord } from '../lib/store';
-import { init as initSwarm } from '../lib/swarm';
 import { Butterfly } from './Butterfly';
 
 /**
- * The garden: the painted background, your butterflies flying around it,
- * and a few wild ones while the garden is still empty.
+ * The garden: the painted background and your butterflies flying around it.
+ * It starts empty: a butterfly only appears once a thought has been worked through.
  *
  * Flight: each butterfly drifts around its own resting spot and moves on to a
  * new one every few seconds, so they stay spread over the garden. Wings beat
@@ -307,20 +306,6 @@ export function Garden({
       document.removeEventListener('visibilitychange', onVis);
     };
   }, []);
-
-  // a few wild butterflies while the garden is nearly empty
-  const wild = useRef<ReturnType<typeof initSwarm> | null>(null);
-  const wildCount = Math.max(0, 4 - shown.length);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    wild.current = initSwarm(el, { count: wildCount, area: { left: 0.04, top: 0.18, right: 0.96, bottom: 0.8 } });
-    return () => wild.current?.destroy();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  useEffect(() => {
-    wild.current?.set({ count: wildCount });
-  }, [wildCount]);
 
   const dateFmt = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
 
