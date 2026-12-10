@@ -115,7 +115,10 @@ export function Settings({ onClose }: { onClose: () => void }) {
 
       <p className="muted small">
         Metamorphosis is a self-help tool based on cognitive behavioural therapy. It is not therapy and not a
-        substitute for professional care.
+        substitute for professional care.{' '}
+        <a href="/privacy.html" target="_blank" rel="noreferrer">
+          Privacy
+        </a>
       </p>
     </dialog>
   );

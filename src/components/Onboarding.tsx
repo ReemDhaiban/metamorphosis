@@ -47,7 +47,7 @@ export function Onboarding() {
         </button>
         <p className="muted small">
           A self-help tool based on cognitive behavioural therapy. It is not therapy and not a substitute for
-          professional care.
+          professional care. <a href="/privacy.html">Privacy</a>
         </p>
       </div>
     </div>

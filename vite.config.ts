@@ -27,6 +27,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,jpg,webp,woff2}'],
         navigateFallback: 'index.html',
+        // The privacy page is its own document, not a screen of the app.
+        navigateFallbackDenylist: [/^\/privacy/],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),

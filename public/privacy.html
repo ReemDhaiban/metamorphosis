@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#9BBBF4" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>Privacy · Metamorphosis</title>
+    <meta name="description" content="How Metamorphosis handles the thoughts you write: what stays on your device and when anything leaves it." />
+    <style>
+      @font-face {
+        font-family: 'Nunito';
+        src: url('/fonts/nunito-latin-wght-normal.woff2') format('woff2');
+        font-weight: 200 1000;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Fredoka';
+        src: url('/fonts/fredoka-latin-wght-normal.woff2') format('woff2');
+        font-weight: 300 700;
+        font-display: swap;
+      }
+      :root {
+        --sky: #9bbbf4;
+        --paper: #fbf6f2;
+        --paper-2: #f3e6e6;
+        --ink: #2e2a4d;
+        --ink-2: #5e5a7a;
+        --rose: #b8475f;
+        --line: #e6d9cc;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--sky) url('/garden.webp') center bottom / cover fixed no-repeat;
+      }
+      body {
+        margin: 0;
+        padding: max(1rem, env(safe-area-inset-top)) 1rem 3rem;
+        color: var(--ink);
+        font: 1.0625rem/1.6 'Nunito', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection {
+        background: #f8dce3;
+      }
+      main {
+        max-width: 44rem;
+        margin: 1.5rem auto 0;
+        padding: clamp(1.5rem, 5vw, 3rem);
+        border-radius: 32px;
+        background: var(--paper);
+        box-shadow: 0 1px 2px rgba(46, 42, 77, 0.06), 0 24px 60px -24px rgba(63, 102, 189, 0.32);
+      }
+      h1,
+      h2 {
+        font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(2rem, 1.4rem + 2.4vw, 2.8rem);
+        font-weight: 600;
+      }
+      h2 {
+        margin: 2.4rem 0 0.6rem;
+        font-size: 1.4rem;
+        font-weight: 560;
+      }
+      p,
+      li {
+        max-width: 65ch;
+      }
+      ul {
+        padding-left: 1.2rem;
+      }
+      li + li {
+        margin-top: 0.4rem;
+      }
+      a {
+        color: var(--rose);
+        font-weight: 700;
+        text-underline-offset: 0.2em;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--rose);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .updated {
+        margin: 0;
+        color: var(--ink-2);
+        font-size: 0.875rem;
+      }
+      .short {
+        margin-top: 1.5rem;
+        padding: 1.1rem 1.3rem;
+        border-radius: 20px;
+        background: var(--paper-2);
+      }
+      .short p {
+        margin: 0;
+        font-weight: 600;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0.5rem 1.2rem;
+        border-radius: 999px;
+        background: var(--rose);
+        color: #fff;
+        text-decoration: none;
+      }
+      footer {
+        margin-top: 2.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Privacy</h1>
+      <p class="updated">Updated 10 December 2026</p>
+
+      <div class="short">
+        <p>
+          There is no account. Your thoughts and butterflies are saved only in your browser. Gemini reads them on your
+          device when it can, and a thought goes to the cloud only after you say yes.
+        </p>
+      </div>
+
+      <h2>What is saved, and where</h2>
+      <p>
+        Each thought you work through is saved in this browser's storage on this device: the thought, what was
+        happening, your answers, the balanced thought, the feelings and thinking trap you chose, and how true it felt
+        before and after. It is not saved on any server, so we can't see it and can't restore it for you.
+      </p>
+      <p>
+        While you are writing, the unfinished thought is kept for this browser tab only, so closing the page by mistake
+        doesn't lose it.
+      </p>
+
+      <h2>When your words leave your device</h2>
+      <ul>
+        <li>
+          <strong>On a computer with Gemini Nano</strong> (Chrome on desktop), the model runs inside the browser. Your
+          words are read on your device and are not sent anywhere.
+        </li>
+        <li>
+          <strong>On other devices</strong>, such as phones and Safari, the app asks before each thought. If you
+          choose the cloud, the thought, what was happening and your answers are sent to Google's Gemini through
+          Firebase AI Logic, to find thinking traps, write questions or suggest a balanced thought. If you say no, the
+          app uses simple built-in questions and nothing is sent.
+        </li>
+        <li>
+          Metamorphosis keeps no copy of what is sent. It uses Google's free Gemini service, and under the
+          <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">Gemini API terms</a> Google
+          may use what is sent to improve its products, and people at Google may review it. Leave out names and details
+          you want to keep private.
+        </li>
+        <li>
+          You can choose <strong>Private only</strong> in Settings, and nothing you write will ever leave your device.
+        </li>
+      </ul>
+
+      <h2>Weekly migration</h2>
+      <p>
+        When you tap Send the pattern, only counts and numbers are sent, such as how many butterflies you made and which
+        thinking traps came up. Your words are never part of it, and the app shows the exact data before you send.
+      </p>
+
+      <h2>Services the app relies on</h2>
+      <ul>
+        <li>Firebase Hosting serves the website.</li>
+        <li>
+          Firebase App Check uses Google reCAPTCHA to make sure requests come from this app and not from someone abusing
+          it. reCAPTCHA works under Google's
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Privacy Policy</a> and
+          <a href="https://policies.google.com/terms" target="_blank" rel="noreferrer">Terms</a>.
+        </li>
+        <li>Firebase Remote Config loads a few app settings, using a random installation ID.</li>
+        <li>Metamorphosis has no analytics and no ads.</li>
+      </ul>
+
+      <h2>If a thought mentions ending your life or hurting yourself</h2>
+      <p>
+        The app checks for this on your device. When it finds it, it stops, shows ways to reach a person who can help,
+        and does not save the thought.
+      </p>
+
+      <h2>Deleting everything</h2>
+      <p>
+        In the app, open Settings and choose Erase the whole garden. You can also clear this website's data in your
+        browser settings. Either way, everything is gone for good, because there is no other copy.
+      </p>
+
+      <h2>Not therapy</h2>
+      <p>
+        Metamorphosis is a self-help tool based on cognitive behavioural therapy. It is not therapy and not a substitute
+        for professional care.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        The code is open on
+        <a href="https://github.com/ReemDhaiban/metamorphosis" target="_blank" rel="noreferrer">GitHub</a>. You can
+        ask a question there by opening an issue.
+      </p>
+
+      <footer>
+        <a class="back" href="/">Back to the garden</a>
+      </footer>
+    </main>
+  </body>
+</html>

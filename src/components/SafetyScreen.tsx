@@ -30,7 +30,13 @@ export function SafetyScreen({ onBack }: { onBack: () => void }) {
             </a>
             .
           </li>
-          <li>In the US, you can call or text 988.</li>
+          <li>
+            In Saudi Arabia, call <a href="tel:937">937</a> at any hour, or the psychological consultation line{' '}
+            <a href="tel:920033360">920033360</a> (Sunday to Thursday, 9 am to 3 pm).
+          </li>
+          <li>
+            In the US, call or text <a href="tel:988">988</a>.
+          </li>
           <li>Tell someone you trust how you are feeling, even with one message.</li>
         </ul>
         <div className="row gap wrap-row">

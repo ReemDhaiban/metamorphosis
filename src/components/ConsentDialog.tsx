@@ -28,7 +28,13 @@ export function ConsentDialog({ onAnswer }: { onAnswer: (c: CloudConsent) => voi
       <h2 id="consent-title">This device can't think privately</h2>
       <p>
         Gemini Nano, the model that runs inside Chrome, isn't available here. To get AI help with this thought, it
-        would be sent to Gemini in the cloud. Metamorphosis doesn't keep it there.
+        would be sent to Google's Gemini in the cloud. Metamorphosis doesn't keep a copy, but Google may use it to
+        improve its services and people at Google may review it. Leave out names and details you want to keep private.
+      </p>
+      <p>
+        <a href="/privacy.html" target="_blank" rel="noreferrer">
+          How your words are handled
+        </a>
       </p>
       <p>Without the cloud, you can still work through it with simple built-in questions.</p>
       <div className="consent-actions">

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { refreshDevice, useDeviceStatus } from './lib/ai/device';
 import { warmUpDevice } from './lib/ai/engine';
 import { firebaseConfigured, getServices } from './lib/ai/firebase';
+import { useBackLayer } from './lib/back';
 import { addButterfly, useAppState, type ButterflyRecord } from './lib/store';
 import type { WingDNA } from './lib/wings';
 import { Butterfly } from './components/Butterfly';
@@ -46,6 +47,20 @@ export function App() {
     window.setTimeout(() => setArrived(null), 4000);
   }, [hatching]);
 
+  // The back gesture closes an open sheet or the support screen instead of leaving the site.
+  useBackLayer(opened !== null, () => {
+    setOpened(null);
+    return false;
+  });
+  useBackLayer(panel !== null, () => {
+    setPanel(null);
+    return false;
+  });
+  useBackLayer(view === 'safety', () => {
+    setView('garden');
+    return false;
+  });
+
   const count = butterflies.length;
 
   return (
@@ -70,7 +85,9 @@ export function App() {
         <div className="dock-wrap">
           {count > 0 && (
             <p className="count">
-              {count} {count === 1 ? 'thought has' : 'thoughts have'} become butterflies. Tap one to read it.
+              {count === 1
+                ? '1 thought has become a butterfly. Tap it to read it.'
+                : `${count} thoughts have become butterflies. Tap one to read it.`}
             </p>
           )}
           <nav className="dock" aria-label="Main">

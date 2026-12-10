@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { getDeviceState } from '../lib/ai/device';
 import { balancedThought, cocoonQuestions, noticeTraps, rulesAnalysis } from '../lib/ai/engine';
 import { firebaseConfigured, remoteNumber } from '../lib/ai/firebase';
+import { useBackLayer } from '../lib/back';
 import {
   ConsentNeededError,
   type Analysis,
@@ -22,6 +23,28 @@ import { SourceBadge } from './Status';
 import { ThoughtEditor } from './ThoughtEditor';
 
 type Stage = 'caterpillar' | 'cocoon' | 'butterfly';
+
+/** The thought being written is kept for this tab only, so closing the flow by mistake doesn't lose it. */
+const DRAFT_KEY = 'metamorphosis.draft';
+
+function readDraft(): { thought: string; situation: string } {
+  try {
+    const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? 'null');
+    if (d && typeof d.thought === 'string') return { thought: d.thought, situation: String(d.situation ?? '') };
+  } catch {
+    // storage blocked: start empty
+  }
+  return { thought: '', situation: '' };
+}
+
+function writeDraft(thought: string, situation: string) {
+  try {
+    if (thought.trim() || situation.trim()) sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ thought, situation }));
+    else sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // storage blocked: nothing to keep
+  }
+}
 
 const STAGES: { id: Stage; label: string; Mark: typeof CaterpillarMark }[] = [
   { id: 'caterpillar', label: 'Caterpillar', Mark: CaterpillarMark },
@@ -98,8 +121,8 @@ interface Props {
 export function Flow({ onClose, onDone, onCrisis }: Props) {
   const { butterflies } = useAppState();
   const [stage, setStage] = useState<Stage>('caterpillar');
-  const [thought, setThought] = useState('');
-  const [situation, setSituation] = useState('');
+  const [thought, setThought] = useState(() => readDraft().thought);
+  const [situation, setSituation] = useState(() => readDraft().situation);
   const [modelNotice, setModelNotice] = useState<(Result<Analysis> & { forText: string }) | null>(null);
   const [trap, setTrap] = useState<TrapId | null>(null);
   const [showAllTraps, setShowAllTraps] = useState(false);
@@ -116,6 +139,22 @@ export function Flow({ onClose, onDone, onCrisis }: Props) {
   const consent = useRef<CloudConsent>('unasked');
   const latest = useRef(thought);
   latest.current = thought;
+
+  useEffect(() => writeDraft(thought, situation), [thought, situation]);
+
+  // The back gesture steps back one stage, and closes the flow from the first one.
+  useBackLayer(true, () => {
+    if (askConsent) {
+      setAskConsent(null);
+      return true;
+    }
+    if (stage !== 'caterpillar') {
+      setStage(stage === 'butterfly' ? 'cocoon' : 'caterpillar');
+      return true;
+    }
+    onClose();
+    return false;
+  });
 
   // ---- Noticing, live while typing ----
   const rules = useMemo<Result<Analysis>>(() => ({ data: rulesAnalysis(thought), source: 'local_rules' }), [thought]);
@@ -221,6 +260,7 @@ export function Flow({ onClose, onDone, onCrisis }: Props) {
   function release() {
     if (!chosenTrap || !dna || !balanced.trim()) return;
     if (looksLikeCrisis(balanced)) return onCrisis();
+    writeDraft('', '');
     onDone({
       id: newId(),
       createdAt: Date.now(),
@@ -249,7 +289,7 @@ export function Flow({ onClose, onDone, onCrisis }: Props) {
 
   return (
     <div className="flow" role="dialog" aria-modal="true" aria-labelledby="flow-title">
-      <header className="flow-head">
+      <div className="flow-head">
         {stage === 'caterpillar' ? (
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close and go back to the garden">
             <X size={20} />
@@ -266,12 +306,14 @@ export function Flow({ onClose, onDone, onCrisis }: Props) {
         )}
         <StageTrack stage={stage} />
         <span className="flow-head-spacer" />
-      </header>
+      </div>
+
+      <div className="flow-body">
 
       {stage === 'caterpillar' && (
         <article className="flow-card">
           <h1 id="flow-title" className="stage-title">
-            What's the heavy thought?
+            <label htmlFor="thought">What's the heavy thought?</label>
           </h1>
           <p className="stage-lede" id="thought-help">
             Write it the way it sounds in your head. Nobody else will read it.
@@ -289,7 +331,7 @@ export function Flow({ onClose, onDone, onCrisis }: Props) {
             <input
               value={situation}
               onChange={(e) => setSituation(e.target.value)}
-              placeholder="My manager went quiet after my presentation."
+              placeholder="My manager went quiet after my talk."
               maxLength={200}
             />
           </label>
@@ -506,6 +548,8 @@ export function Flow({ onClose, onDone, onCrisis }: Props) {
           </footer>
         </article>
       )}
+
+      </div>
 
       {askConsent && <ConsentDialog onAnswer={answerConsent} />}
     </div>

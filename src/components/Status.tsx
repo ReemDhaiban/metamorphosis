@@ -59,20 +59,25 @@ export function ModelStatus() {
         </span>
       ) : state === 'available' ? (
         <span className="pill pill-ready">
-          <Cpu size={14} aria-hidden="true" /> Private model ready
+          <Cpu size={14} aria-hidden="true" /> <span className="pill-full">Private model ready</span>
+          <span className="pill-short">Private model</span>
         </span>
       ) : state === 'downloading' ? (
         <span className="pill" role="status">
           <LoaderCircle size={14} className="spin" aria-hidden="true" />
-          Preparing private model{progress != null ? ` ${Math.round(progress * 100)}%` : ''}
+          <span className="pill-full">Preparing private model</span>
+          <span className="pill-short">Preparing</span>
+          {progress != null ? ` ${Math.round(progress * 100)}%` : ''}
         </span>
       ) : state === 'downloadable' ? (
         <button type="button" className="pill pill-action" onClick={() => void prepareDevice()}>
-          <Download size={14} aria-hidden="true" /> Get the private model
+          <Download size={14} aria-hidden="true" /> <span className="pill-full">Get the private model</span>
+          <span className="pill-short">Get private model</span>
         </button>
       ) : state === 'checking' ? null : (
         <span className="pill" title="Gemini Nano needs Chrome on a desktop computer">
-          <Cloud size={14} aria-hidden="true" /> No private model here
+          <Cloud size={14} aria-hidden="true" /> <span className="pill-full">No private model here</span>
+          <span className="pill-short">No private model</span>
         </span>
       )}
     </div>

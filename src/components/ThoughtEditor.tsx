@@ -48,6 +48,7 @@ export function ThoughtEditor({
   placeholder,
   id,
   describedBy,
+  labelledBy,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -55,6 +56,7 @@ export function ThoughtEditor({
   placeholder: string;
   id: string;
   describedBy?: string;
+  labelledBy?: string;
 }) {
   const reduce = useReducedMotion();
   const wrap = useRef<HTMLDivElement>(null);
@@ -107,6 +109,7 @@ export function ThoughtEditor({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         spellCheck
+        aria-labelledby={labelledBy}
         aria-describedby={describedBy}
         maxLength={600}
       />

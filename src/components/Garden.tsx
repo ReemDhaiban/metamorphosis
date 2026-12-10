@@ -86,7 +86,7 @@ export function Garden({
   newId: string | null;
   onOpen: (b: ButterflyRecord) => void;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const flyers = useRef(new Map<string, Flyer>());
   const els = useRef(new Map<string, HTMLButtonElement>());
   const area = useRef({ w: 1, h: 1 });
@@ -310,7 +310,7 @@ export function Garden({
   const dateFmt = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
 
   return (
-    <div className="garden" ref={ref}>
+    <section className="garden" ref={ref} aria-label="Your garden">
       <div className="flight" role="list" aria-label="Your butterflies">
         {shown.map((b) => (
           <div role="listitem" key={b.id}>
@@ -346,6 +346,6 @@ export function Garden({
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

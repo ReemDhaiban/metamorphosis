@@ -91,7 +91,7 @@ textarea {
 }
 
 a {
-  color: var(--rose);
+  color: var(--rose-deep);
   text-underline-offset: 0.2em;
 }
 
@@ -192,6 +192,13 @@ button {
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Solid, not see-through: the sticky footer button sits over scrolling content. */
+.btn-primary:disabled {
+  opacity: 1;
+  background: #dba2ab; /* rose 48% on paper */
+  box-shadow: none;
 }
 
 .btn-primary {
@@ -378,14 +385,22 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap; /* with very large text the status drops under the name instead of covering it */
+  gap: 0.5rem 1rem;
   padding: max(1.1rem, env(safe-area-inset-top)) clamp(1rem, 3vw, 2.25rem) 1rem;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.2rem 1rem 0.2rem 0.45rem;
+  border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-float);
 }
 
 .wordmark {
@@ -417,6 +432,10 @@ button {
   font-weight: 700;
   white-space: nowrap;
   box-shadow: var(--shadow-float);
+}
+
+.pill-short {
+  display: none;
 }
 
 .pill-ready {
@@ -494,6 +513,8 @@ button {
 
 .dock {
   display: flex;
+  flex-wrap: wrap; /* very large text: wrap rather than run off the screen */
+  justify-content: center;
   align-items: center;
   max-width: 100%;
   gap: 0.35rem;
@@ -536,9 +557,20 @@ button {
   position: fixed;
   inset: 0;
   z-index: 20;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
   background: var(--sky);
   animation: fade-in 0.35s var(--ease) both;
+}
+
+.flow-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* content softens into the edge instead of being cut under the header */
+  -webkit-mask-image: linear-gradient(transparent, #000 18px);
+  mask-image: linear-gradient(transparent, #000 18px);
 }
 
 .flow::before,
@@ -566,16 +598,17 @@ button {
 }
 
 .flow-head {
-  position: sticky;
-  top: 0;
+  flex: none;
+  position: relative;
   z-index: 3;
+  width: 100%;
   display: grid;
   grid-template-columns: 46px 1fr 46px;
   align-items: center;
   gap: 1rem;
   max-width: 760px;
   margin: 0 auto;
-  padding: 1rem clamp(1rem, 3vw, 1.5rem) 1.4rem;
+  padding: max(1rem, env(safe-area-inset-top)) clamp(1rem, 3vw, 1.5rem) 0.6rem;
   background: transparent;
 }
 
@@ -619,7 +652,7 @@ button {
   display: grid;
   gap: 1.25rem;
   max-width: 720px;
-  margin: 0.5rem auto 3rem;
+  margin: 1.25rem auto 3rem; /* clear of the 18px fade at the top of .flow-body */
   padding: clamp(1.4rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.5rem) 0;
   border-radius: var(--r-l);
   background: var(--paper);
@@ -1081,7 +1114,7 @@ input[type='range']::-moz-range-thumb {
   margin-right: 0.55em;
   border-radius: 50%;
   background: var(--rose-soft);
-  color: var(--rose);
+  color: var(--rose-deep);
   font-size: 0.8em;
   font-weight: 700;
   vertical-align: 0.1em;
@@ -1248,6 +1281,10 @@ dialog::backdrop {
   position: absolute;
   top: 1rem;
   right: 1rem;
+}
+
+.sheet-close + h2 {
+  padding-right: 3rem;
 }
 
 .sheet-art {
@@ -1463,7 +1500,7 @@ dialog::backdrop {
 }
 
 .hatch-text.is-open {
-  font-weight: 300;
+  font-weight: 400;
   font-stretch: 125%;
   letter-spacing: 0.02em;
   color: var(--hydrangea-deep);
@@ -1522,7 +1559,7 @@ dialog::backdrop {
 
 .wordmark-hero {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 0.9rem + 4.4vw, 4.2rem);
+  font-size: clamp(1.6rem, 7.4vw, 4.2rem);
   font-weight: 700;
   font-stretch: 75%;
   line-height: 1;
@@ -1564,7 +1601,7 @@ dialog::backdrop {
   }
 
   .flow-card {
-    margin: 0.25rem 0.5rem 2rem;
+    margin: 1.25rem 0.5rem 2rem;
     border-radius: 26px;
   }
 
@@ -1575,15 +1612,7 @@ dialog::backdrop {
   .dock-btn {
     min-width: 58px;
     padding: 0.4rem 0.4rem;
-  }
-
-  .dock-btn span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+    font-size: 0.6875rem;
   }
 
   .dock-main {
@@ -1614,6 +1643,30 @@ dialog::backdrop {
     padding: 0.25rem 0.6rem;
   }
 
+  .pill-full {
+    display: none;
+  }
+
+  .pill-short {
+    display: inline;
+  }
+
+  .wordmark {
+    font-size: 1.05rem;
+  }
+
+  .brand {
+    padding-right: 0.8rem;
+  }
+
+  .onboarding {
+    padding: 1rem;
+  }
+
+  .onboarding-inner {
+    padding: 1.5rem 1.15rem;
+  }
+
   .garden-ui {
     padding-inline: 0.75rem;
   }
@@ -1624,7 +1677,7 @@ dialog::backdrop {
 
   .dock-btn {
     min-width: 46px;
-    padding: 0.4rem 0.2rem;
+    padding: 0.4rem 0.15rem;
   }
 
   .dock-main {
@@ -1634,9 +1687,35 @@ dialog::backdrop {
   }
 }
 
-@media (max-width: 340px) {
+@media (max-width: 370px) {
   .dock-main svg {
     display: none;
+  }
+
+  .dock-main {
+    padding-inline: 0.9rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .wordmark {
+    display: none;
+  }
+
+  .brand {
+    padding-right: 0.45rem;
+  }
+}
+
+/* Phones on their side: keep the dock on screen. */
+@media (max-height: 520px) {
+  .garden-ui {
+    padding-top: 4.25rem;
+  }
+
+  .empty {
+    margin-bottom: 0;
+    padding: 1rem 1.5rem;
   }
 }
 
